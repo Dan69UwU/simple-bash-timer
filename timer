@@ -1,0 +1,47 @@
+#!/bin/bash
+
+if [ $# -eq 0 ]; then
+	echo "inserisci una durata"
+	exit 1
+fi
+
+durata_timer=0
+
+for parametro in "$@"; do
+	lunghezza="${#parametro}"
+	indice_tempo="$((lunghezza-1))"
+	unita_tempo="${parametro:indice_tempo:1}"
+	durata_parametro="${parametro:0:-1}"
+	if [[ ( $durata_parametro =~ ^[0-9]+$ ) && ( $unita_tempo == "h" || $unita_tempo == "m" || $unita_tempo == "s" ) ]]; then
+		case "$unita_tempo" in
+			"h")
+				durata_parametro=$((durata_parametro * 3600))	
+			;;
+			"m")
+				durata_parametro=$((durata_parametro * 60))	
+			;;
+			"s")
+				
+			;;
+		esac
+	else
+		echo -e "inserisci una durata valida \n h:ore m:minuti s:secondi"
+		exit 1
+	fi
+	durata_timer=$((durata_timer + durata_parametro))
+done
+
+while ((durata_timer > 0)); do
+
+	ore=$((durata_timer / 3600))
+	minuti=$(( (durata_timer % 3600) / 60 ))
+	secondi=$((durata_timer % 60))
+	printf "Tempo rimanente: %02d:%02d:%02d\033[K\r" "$ore" "$minuti" "$secondi"
+	durata_timer=$((durata_timer - 1))
+	sleep 1
+	
+done
+echo ""
+paplay /usr/share/sounds/freedesktop/stereo/complete.oga
+
+exit 0
