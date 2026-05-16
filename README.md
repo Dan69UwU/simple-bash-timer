@@ -19,7 +19,7 @@ mv timer ~/.local/bin/
 timer 30s
 timer 10m
 timer 1h 30m 10s
-ore minuti e secondi non devono essere necessariamente in ordine
+## ore minuti e secondi non devono essere necessariamente in ordine
 ```
 
 ## Note
